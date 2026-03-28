@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avi Upadhyay | Digital Marketer/AI Developer</title>
+	<link rel="icon" type="image/ico" href="favicon.ico">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --light: #f8fafc;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { color: var(--text-main); line-height: 1.7; background-color: #ffffff; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Nav */
+        header { padding: 24px 0; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; background: rgba(255,255,255,0.95); z-index: 100; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero */
+        .hero { padding: 50px 0; display: flex; gap: 60px; align-items: center; }
+        .hero-content { flex: 1.2; }
+        .hero-content h1 { font-size: 3.5rem; color: var(--primary); line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
+        .hero-content h2 { font-size: 1.5rem; color: var(--accent); font-weight: 500; margin-bottom: 24px; }
+        .hero-content p { font-size: 1.125rem; color: var(--text-muted); margin-bottom: 32px; max-width: 600px; }
+        .btn { display: inline-block; background: var(--accent); color: white; padding: 14px 32px; border-radius: 8px; font-weight: 600; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2); }
+        .btn:hover { background: #2563eb; transform: translateY(-2px); }
+        .hero-image { flex: 0.8; }
+        .img-placeholder { width: 100%; aspect-ratio: 1; background: #e2e8f0; border-radius: 24px; box-shadow: 20px 20px 0px #bfdbfe; }
+
+        /* Sections */
+        section { padding: 100px 0; }
+        .section-title { font-size: 2.5rem; color: var(--primary); margin-bottom: 64px; text-align: center; font-weight: 700; letter-spacing: -0.5px; }
+        .bg-light { background: var(--light); }
+
+        /* Featured RO Generator */
+        .featured-project { background: white; border: 1px solid #e2e8f0; border-radius: 24px; padding: 48px; display: flex; gap: 48px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); margin-bottom: 64px; }
+        .featured-img { flex: 1; background: #cbd5e1; border-radius: 16px; min-height: 300px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-weight: 500;}
+        .featured-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .featured-info h3 { font-size: 2rem; color: var(--primary); margin-bottom: 16px; }
+        .featured-info p { color: var(--text-muted); margin-bottom: 24px; font-size: 1.1rem; }
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        
+        /* Cards */
+        .card { background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; }
+        .card h4 { font-size: 1.25rem; color: var(--primary); margin-bottom: 8px; }
+        .card .meta { font-size: 0.9rem; color: var(--accent); font-weight: 500; margin-bottom: 16px; }
+        .card ul { margin-left: 20px; color: var(--text-muted); font-size: 0.95rem; }
+        .card li { margin-bottom: 8px; }
+
+        /* Skills */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 800px; margin: 0 auto; }
+        .skill-tag { background: white; border: 1px solid #cbd5e1; color: var(--primary); padding: 10px 20px; border-radius: 100px; font-weight: 500; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+        /* Footer */
+        footer { background: var(--primary); color: white; padding: 64px 0; text-align: center; }
+        footer h2 { font-size: 2.5rem; margin-bottom: 24px; }
+        footer p { color: #94a3b8; margin-bottom: 32px; font-size: 1.1rem; }
+        .contact-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 48px; }
+        .contact-links a { font-weight: 600; font-size: 1.1rem; border-bottom: 2px solid transparent; padding-bottom: 4px; transition: border-color 0.2s; }
+        .contact-links a:hover { border-color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero, .featured-project { flex-direction: column; padding: 48px 24px; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .img-placeholder { max-width: 400px; margin: 0 auto; box-shadow: 10px 10px 0px #bfdbfe; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Avi Upadhyay</div>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="container hero">
+            <div class="hero-content">
+                <h1>Digital Marketer with a unique technical edge.</h1>
+                <h2>Digital Marketing Executive | B.Tech in IT</h2>
+                <p>Transitioning from a two-year career in Cloud Engineering, I specialize in formulating actionable SEO roadmaps, automating web development workflows, and executing data-driven content strategies that boost user experience, search engine rankings, and overall digital presence.</p>
+                <a href="#projects" class="btn">View My Work</a>
+            </div>
+            <div class="hero-image">
+                <div class="img-placeholder">
+                    <div class="img-placeholder">
+						<img src="profile.webp" alt="Avi Upadhyay" style="width:100%; height:100%; border-radius:24px; object-fit:cover;">
+					</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured SaaS App</h2>
+            
+            <div class="featured-project">
+                <div class="featured-img">
+                    <img src="ro-app.png" alt="RO Generator Dashboard" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                </div>
+                <div class="featured-info">
+                    <h3>RO Generator Web App</h3>
+                    <p>A custom web application built to automate the generation of PDF release orders for advertising agencies. By removing manual, paper-based documentation, this tool successfully cuts operational workloads by 40-50%.</p>
+                    <div>
+                        <a href="#" class="btn" style="background:var(--primary);">Test the Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top:100px;">Marketing & Engineering Projects</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>The Mediglam (SMM)</h4>
+                    <p class="meta">Social Media Management</p>
+                    <ul>
+                        <li>Generated massive audience engagement by editing a viral short-form video that gained over 20 million organic views.</li>
+                        <li>Analyzed and recreated high-performing formats, leading to a 15,000+ follower gain and 40K+ views on promotional user-generated content.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Kindverse.org (SEO)</h4>
+                    <p class="meta">Search Engine Optimization</p>
+                    <ul>
+                        <li>Performed a complete WordPress website optimization, raising the Google PageSpeed Insights performance score to 65 (up from 30).</li>
+                        <li>Enhanced Core Web Vitals, optimized database and images, and enabled caching to improve user experience.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Pinterest AI Pipeline</h4>
+                    <p class="meta">Generative AI</p>
+                    <ul>
+                        <li>Built an automated content pipeline using AI image generation.</li>
+                        <li>Leveraged flux.dev within Comfy UI to create unique visual assets at scale.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Web Developer / SEO Manager</h4>
+                    <p class="meta">Artgraphics.org | July 2024 - Present</p>
+                    <ul>
+                        <li>Led the design and launch of a dynamic portfolio website, utilizing AI for efficient web development.</li>
+                        <li>Created actionable SEO roadmaps by designing structured prompts in Perplexity.</li>
+                        <li>Implemented technical, on-page, and off-page SEO strategies to optimize website architecture.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Cloud Engineer</h4>
+                    <p class="meta">Insight Global | June 2022 - July 2024</p>
+                    <ul>
+                        <li>Built Azure Policies to enforce environment controls, cutting project costs by 30%.</li>
+                        <li>Troubleshot and optimized custom Python scripts, boosting overall application reliability.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Technical Arsenal</h2>
+            <div class="skills-container">
+                <div class="skill-tag">Search Engine Optimization</div>
+                <div class="skill-tag">Social Media Marketing</div>
+                <div class="skill-tag">Search Engine Marketing</div>
+                <div class="skill-tag">Prompt Engineering</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">PHP</div>
+                <div class="skill-tag">WordPress</div>
+                <div class="skill-tag">Comfy UI</div>
+                <div class="skill-tag">Filmora</div>
+                <div class="skill-tag">Canva</div>
+            </div>
+            <p style="text-align:center; margin-top:32px; color:var(--text-muted);">
+                Certifications: Foundations of Digital Marketing and E-commerce (Coursera+Google), Attract and Engage Customers with Digital (Coursera+Google)
+            </p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h2>Let's build something scalable.</h2>
+            <p>Ready to automate your workflows or scale your digital presence?</p>
+            <div class="contact-links">
+                <a href="mailto:upadhyayavi127@gmail.com">Email Me</a>
+                <a href="tel:+918303444549">Call Me</a>
+                <a href="https://www.linkedin.com/in/avi-upadhyay-8a9a0b150/">LinkedIn</a>
+            </div>
+            <p style="font-size: 0.9rem; opacity: 0.7;">&copy; 2026 Avi Upadhyay.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
